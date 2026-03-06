@@ -1,0 +1,391 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #1e1e2f, #2c3e75, #1abc9c);
+  min-height: 100vh;
+  padding: 30px;
+  color: white;
+}
+
+.dashboard-container {
+  max-width: 1400px;
+  margin: auto;
+}
+
+.header {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 30px;
+  background: linear-gradient(90deg, #ff6ec4, #7873f5);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent; /* Fallback */
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.grid-cols-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+/* Card with cross-browser backdrop filter support */
+.card {
+  background: rgba(32, 32, 48, 0.7); /* Solid fallback for non-supporting browsers */
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255,255,255,0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  
+  /* Backdrop filter with vendor prefixes */
+  -webkit-backdrop-filter: blur(15px);
+  backdrop-filter: blur(15px);
+  
+  /* Fallback for browsers that don't support backdrop-filter */
+  @supports not ((-webkit-backdrop-filter: blur(15px)) or (backdrop-filter: blur(15px))) {
+    background: rgba(32, 32, 48, 0.95);
+  }
+}
+
+/* Safari 9+ specific fix */
+_::-webkit-full-page-media, _:future, :root .card {
+  background: rgba(32, 32, 48, 0.95);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+/* Input fields */
+input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 15px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.2);
+  outline: none;
+  font-size: 15px;
+  background: rgba(255,255,255,0.08);
+  color: #ffffff;
+  transition: all 0.3s ease;
+  
+  /* Ensure text is visible on all browsers */
+  -webkit-text-fill-color: white;
+}
+
+input::placeholder {
+  color: rgba(255,255,255,0.6);
+  opacity: 1; /* Firefox */
+}
+
+input:-ms-input-placeholder {
+  color: rgba(255,255,255,0.6);
+}
+
+input::-ms-input-placeholder {
+  color: rgba(255,255,255,0.6);
+}
+
+input:focus {
+  box-shadow: 0 0 0 2px #1abc9c;
+  border-color: transparent;
+}
+
+/* Buttons */
+.button-primary {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 12px;
+  background: linear-gradient(90deg, #8e2de2, #4a00e0);
+  color: white;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  
+  /* Ensure gradient works in all browsers */
+  background: -webkit-linear-gradient(90deg, #8e2de2, #4a00e0);
+  background: -moz-linear-gradient(90deg, #8e2de2, #4a00e0);
+  background: -o-linear-gradient(90deg, #8e2de2, #4a00e0);
+  background: linear-gradient(90deg, #8e2de2, #4a00e0);
+}
+
+.button-primary::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  -webkit-transform: translate(-50%, -50%);
+  -moz-transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+  -webkit-transition: width 0.6s, height 0.6s;
+}
+
+.button-primary:hover::after {
+  width: 300px;
+  height: 300px;
+}
+
+.button-primary:hover {
+  -webkit-transform: translateY(-2px);
+  -moz-transform: translateY(-2px);
+  -ms-transform: translateY(-2px);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.button-secondary {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+  color: white;
+  transition: all 0.3s ease;
+  
+  /* Gradient fallback */
+  background: -webkit-linear-gradient(90deg, #00c6ff, #0072ff);
+  background: -moz-linear-gradient(90deg, #00c6ff, #0072ff);
+  background: -o-linear-gradient(90deg, #00c6ff, #0072ff);
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+}
+
+.button-secondary:hover {
+  -webkit-transform: translateY(-2px);
+  -moz-transform: translateY(-2px);
+  -ms-transform: translateY(-2px);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* Table card with backdrop filter */
+.table-card {
+  background: rgba(32, 32, 48, 0.7); /* Solid fallback */
+  background: rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 20px;
+  border: 1px solid rgba(255,255,255,0.15);
+  overflow-x: auto;
+  
+  /* Backdrop filter with prefixes */
+  -webkit-backdrop-filter: blur(15px);
+  backdrop-filter: blur(15px);
+  
+  /* Fallback for non-supporting browsers */
+  @supports not ((-webkit-backdrop-filter: blur(15px)) or (backdrop-filter: blur(15px))) {
+    background: rgba(32, 32, 48, 0.95);
+  }
+}
+
+/* Table styles */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  padding: 15px 10px;
+  font-weight: 600;
+  color: #1abc9c;
+}
+
+td {
+  padding: 15px 10px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Badges */
+.badge-low {
+  background: #2ecc71;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-block;
+  color: white;
+}
+
+.badge-medium {
+  background: #f39c12;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-block;
+  color: white;
+}
+
+.badge-high {
+  background: #e74c3c;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-block;
+  color: white;
+}
+
+/* Tabs */
+.tab-button {
+  padding: 10px 20px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: white;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  -webkit-transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.tab-button:hover {
+  background: rgba(255,255,255,0.2);
+  -webkit-transform: translateY(-2px);
+  -moz-transform: translateY(-2px);
+  -ms-transform: translateY(-2px);
+  transform: translateY(-2px);
+}
+
+.tab-button.active {
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+  background: -webkit-linear-gradient(90deg, #00c6ff, #0072ff);
+  border-color: transparent;
+  box-shadow: 0 5px 15px rgba(0,114,255,0.4);
+}
+
+/* Animations */
+@-webkit-keyframes fadeIn {
+  from {
+    opacity: 0;
+    -webkit-transform: translateY(10px);
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    -webkit-transform: translateY(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    -webkit-transform: translateY(10px);
+    -moz-transform: translateY(10px);
+    -ms-transform: translateY(10px);
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    -webkit-transform: translateY(0);
+    -moz-transform: translateY(0);
+    -ms-transform: translateY(0);
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  -webkit-animation: fadeIn 0.5s ease forwards;
+  -moz-animation: fadeIn 0.5s ease forwards;
+  -o-animation: fadeIn 0.5s ease forwards;
+  animation: fadeIn 0.5s ease forwards;
+}
+
+/* Loading spinner */
+@-webkit-keyframes spin {
+  to { -webkit-transform: rotate(360deg); transform: rotate(360deg); }
+}
+
+@keyframes spin {
+  to { -webkit-transform: rotate(360deg); -moz-transform: rotate(360deg); -ms-transform: rotate(360deg); transform: rotate(360deg); }
+}
+
+.animate-spin {
+  -webkit-animation: spin 1s linear infinite;
+  -moz-animation: spin 1s linear infinite;
+  -o-animation: spin 1s linear infinite;
+  animation: spin 1s linear infinite;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .grid-cols-2 {
+    grid-template-columns: 1fr;
+  }
+  
+  body {
+    padding: 15px;
+  }
+  
+  .header {
+    font-size: 24px;
+  }
+  
+  .tab-button {
+    padding: 8px 15px;
+    font-size: 14px;
+  }
+}
+
+/* Microsoft Edge specific fixes */
+@supports (-ms-ime-align:auto) {
+  .card, .table-card {
+    background: rgba(32, 32, 48, 0.95);
+  }
+}
+
+/* Safari 11+ specific fixes */
+
+
+/* Ensure gradients work in all browsers */
+.gradient-text {
+  background: linear-gradient(90deg, #ff6ec4, #7873f5);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Safe area insets for modern mobile browsers */
+@supports (padding: max(0px)) {
+  body {
+    padding-left: max(30px, env(safe-area-inset-left));
+    padding-right: max(30px, env(safe-area-inset-right));
+    padding-top: max(30px, env(safe-area-inset-top));
+    padding-bottom: max(30px, env(safe-area-inset-bottom));
+  }
+}
